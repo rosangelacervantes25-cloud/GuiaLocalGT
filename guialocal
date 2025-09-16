@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuíaLocalGT - Tu Directorio de Negocios con WhatsApp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #25D366;
+            --secondary: #128C7E;
+            --accent: #34B7F1;
+            --light: #f8f9fa;
+            --dark: #1e2a34;
+            --gray: #6c757d;
+            --border: #e0e0e0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1519677100203-a0e668c92439?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Search Section */
+        .search-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: -2rem auto 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            max-width: 900px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .search-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+        
+        .search-tab {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .search-tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+        }
+        
+        .search-input {
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .search-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 0 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        /* Categories */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            color: var(--dark);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+            margin: 0.5rem auto;
+        }
+        
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        
+        .category-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        /* Businesses */
+        .businesses {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .business-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .business-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        
+        .business-header {
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .business-category {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+        
+        .business-body {
+            padding: 1.5rem;
+        }
+        
+        .business-info {
+            margin-bottom: 1rem;
+        }
+        
+        .business-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .business-contact {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        .whatsapp-btn {
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: var(--secondary);
+        }
+        
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .categories {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 1rem;
+            }
+            
+            .businesses {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="logo-text">GuíaLocalGT</div>
+                </div>
+                
+                <button class="mobile-menu-btn" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav class="nav-menu" id="navMenu">
+                    <a href="#">Inicio</a>
+                    <a href="#">Categorías</a>
+                    <a href="#">Negocios</a>
+                    <a href="#">Agregar Mi Negocio</a>
+                    <a href="#">Contacto</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Conectamos negocios y clientes en toda Guatemala</h1>
+            <p>Encuentra los mejores negocios locales y contáctalos directamente por WhatsApp</p>
+            
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary">
+                    <i class="fas fa-store"></i> Registrar mi negocio
+                </a>
+                <a href="#businesses" class="btn btn-outline">
+                    <i class="fas fa-search"></i> Explorar negocios
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <div class="container">
+        <div class="search-section">
+            <div class="search-tabs">
+                <div class="search-tab active">Buscar Negocios</div>
+                <div class="search-tab">Buscar por Ubicación</div>
+                <div class="search-tab">Búsqueda Avanzada</div>
+            </div>
+            
+            <div class="search-form">
+                <input type="text" class="search-input" placeholder="¿Qué negocio estás buscando?">
+                <input type="text" class="search-input" placeholder="Ciudad o departamento">
+                <button class="search-btn">Buscar</button>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Categorías Populares</h2>
+        <div class="categories">
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-utensils"></i></div>
+                <div>Restaurantes</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-hotel"></i></div>
+                <div>Hoteles</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-ice-cream"></i></div>
+                <div>Heladerías</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-school"></i></div>
+                <div>Colegios</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-bread-slice"></i></div>
+                <div>Panaderías</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-pills"></i></div>
+                <div>Farmacias</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-coffee"></i></div>
+                <div>Cafeterías</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-store"></i></div>
+                <div>Tiendas</div>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="businesses">Negocios Destacados</h2>
+        <div class="businesses">
+            <div class="business-card">
+                <div class="business-header">
+                    <h3>Panadería San Antonio</h3>
+                    <div class="business-category">Panadería</div>
+                </div>
+                <div class="business-body">
+                    <div class="business-info">
+                        <div class="business-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Zona 1, Ciudad de Guatemala</span>
+                        </div>
+                        <div class="business-info-item">
+                            <i class="fas fa-clock"></i>
+                            <span>6:00 AM - 8:00 PM</span>
+                        </div>
+                        <div class="business-info-item">
+                            <i class="fas fa-tag"></i>
+                            <span>Precios: Q5 - Q35</span>
+                        </div>
+                        <p>Pan recién horneado todos los días. Tradición desde 1985. Contamos con repostería fina y pan tradicional.</p>
+                    </div>
+                    <div class="business-contact">
+                        <a href="https://wa.me/50212345678?text=Hola,%20vi%20su%20negocio%20en%20GuíaLocalGT%20y%20me%20interesa%20obtener%20más%20información" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Contactar
+                        </a>
+                        <div class="business-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="business-card">
+                <div class="business-header">
+                    <h3>Helados Artesanales La Esperanza</h3>
+                    <div class="business-category">Heladería</div>
+                </div>
+                <div class="business-body">
+                    <div class="business-info">
+                        <div class="business-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Centro, Quetzaltenango</span>
+                        </div>
+                        <div class="business-info-item">
+                            <i class="fas fa-clock"></i>
+                            <span>10:00 AM - 9:00 PM</span>
+                        </div>
+                        <div class="business-info-item">
+                            <i class="fas fa-tag"></i>
+                            <span>Precios: Q15 - Q40</span>
+                        </div>
+                        <p>Helados artesanales con sabores locales. Ingredientes naturales y opciones sin azúcar. Servimos malteadas y postres.</p>
+                    </div>
+                    <div class="business-contact">
+                        <a href="https://wa.me/50212345678?text=Hola,%20vi%20su%20negocio%20en%20GuíaLocalGT%20y%20me%20interesa%20obtener%20más%20información" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Contactar
+                        </a>
+                        <div class="business-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="business-card">
+                <div class="business-header">
+                    <h3>Farmacia Santa María</h3>
+                    <div class="business-category">Farmacia</div>
+                </div>
+                <div class="business-body">
+                    <div class="business-info">
+                        <div class="business-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>5a Avenida, Antigua Guatemala</span>
+                        </div>
+                        <div class="business-info-item">
+                            <i class="fas fa-clock"></i>
+                            <span>8:00 AM - 8:00 PM</span>
+                        </div>
+                        <div class="business-info-item">
+                            <i class="fas fa-tag"></i>
+                            <span>Precios: Variados</span>
+                        </div>
+                        <p>Medicamentos y productos de cuidado personal. Entrega a domicilio sin costo adicional. Perfumería y dermocosméticos.</p>
+                    </div>
+                    <div class="business-contact">
+                        <a href="https://wa.me/50212345678?text=Hola,%20vi%20su%20negocio%20en%20GuíaLocalGT%20y%20me%20interesa%20obtener%20más%20información" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Contactar
+                        </a>
+                        <div class="business-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">¿Por qué elegir GuíaLocalGT?</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3>Comunicación Directa</h3>
+                <p>Contacta a los negocios directamente por WhatsApp sin intermediarios</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <h3>Encuentra lo que necesitas cerca</h3>
+                <p>Filtra negocios por ubicación y descubre opciones en tu área</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-tag"></i>
+                </div>
+                <h3>Información de Precios</h3>
+                <p>Conoce los rangos de precios antes de contactar al negocio</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GuíaLocalGT</h3>
+                    <p>La plataforma que conecta negocios locales con clientes en toda Guatemala a través de WhatsApp.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Inicio</a></li>
+                        <li><a href="#">Categorías</a></li>
+                        <li><a href="#">Negocios</a></li>
+                        <li><a href="#">Agregar Negocio</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Categorías Populares</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Restaurantes</a></li>
+                        <li><a href="#">Hoteles</a></li>
+                        <li><a href="#">Farmacias</a></li>
+                        <li><a href="#">Panaderías</a></li>
+                        <li><a href="#">Colegios</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@guialocalgt.com</li>
+                        <li><i class="fas fa-phone"></i> +502 1234 5678</li>
+                        <li><i class="fab fa-whatsapp"></i> +502 8765 4321</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 GuíaLocalGT - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidad básica de búsqueda
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            // Menú móvil
+            menuToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Búsqueda simple
+            const searchInput = document.querySelector('.search-input');
+            const searchButton = document.querySelector('.search-btn');
+            const businessCards = document.querySelectorAll('.business-card');
+            const categoryCards = document.querySelectorAll('.category-card');
+            const searchTabs = document.querySelectorAll('.search-tab');
+            
+            // Funcionalidad de pestañas de búsqueda
+            searchTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    searchTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Búsqueda
+            searchButton.addEventListener('click', function() {
+                const searchTerm = searchInput.value.toLowerCase();
+                
+                businessCards.forEach(card => {
+                    const businessName = card.querySelector('h3').textContent.toLowerCase();
+                    const businessDesc = card.querySelector('p').textContent.toLowerCase();
+                    const businessLocation = card.querySelectorAll('.business-info-item')[0].textContent.toLowerCase();
+                    const businessCategory = card.querySelector('.business-category').textContent.toLowerCase();
+                    
+                    if (businessName.includes(searchTerm) || 
+                        businessDesc.includes(searchTerm) || 
+                        businessLocation.includes(searchTerm) ||
+                        businessCategory.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Filtro por categorías
+            categoryCards.forEach(category => {
+                category.addEventListener('click', function() {
+                    const categoryName = category.textContent.trim();
+                    
+                    businessCards.forEach(card => {
+                        const businessCategory = card.querySelector('.business-category').textContent.trim();
+                        
+                        if (businessCategory.includes(categoryName)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
